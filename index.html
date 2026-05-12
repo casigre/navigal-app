@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Mareas & Oleaje</title>
+    <title>Navigal_app</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#002b4e">
     <link rel="icon" type="image/png" href="icon-192.png">
@@ -21,7 +21,7 @@
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <link rel="stylesheet" href="style.css?v=18">
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
 
 <body>
@@ -33,7 +33,7 @@
     <main class="app-container">
         <header>
             <div id="location-selector-trigger" onclick="toggleLocationsModal()">
-                <h1 id="location-name">Porto do Son <span class="version-tag">v19.1</span></h1>
+                <h1 id="location-name">Navigal <span class="version-tag">v1.0</span></h1>
                 <i class="fa-solid fa-chevron-down"></i>
             </div>
             <div id="date-selector" class="date-scroller"></div>
@@ -73,6 +73,15 @@
                     <div class="tide-events" id="tide-list">
                         <div class="loading-spinner"></div>
                     </div>
+                </div>
+
+                <!-- Alertas Meteorológicas Card -->
+                <div class="card glass" id="alerts-card" style="display:none">
+                    <div class="card-header">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <h2>Avisos Activos</h2>
+                    </div>
+                    <div id="alerts-content"></div>
                 </div>
 
                 <!-- Predición Marítima Card -->
@@ -119,51 +128,134 @@
                         </div>
                     </div>
 
-                    <!-- Pesca Periodo 1 -->
-                    <div class="card glass stat-card" id="fishing-card-1">
-                        <i class="fa-solid fa-fish-fins stat-icon"></i>
+                    <!-- Corriente -->
+                    <div class="card glass stat-card">
+                        <i class="fa-solid fa-water stat-icon"></i>
                         <div class="stat-info">
-                            <span class="stat-label">P1 Pesca</span>
-                            <span class="stat-value" id="fishing-time-1">--:--</span>
-                            <div class="activity-meter">
-                                <div class="activity-bar" id="fishing-score-bar-1"></div>
-                                <span class="stat-sub" id="fishing-level-1">--</span>
-                            </div>
-                            <span class="coincidence-tag">Coincide con Marea</span>
+                            <span class="stat-label">Corriente</span>
+                            <span class="stat-value" id="current-speed">-- km/h</span>
+                            <span class="stat-sub" id="current-dir">--</span>
                         </div>
                     </div>
 
-                    <!-- Pesca Periodo 2 -->
-                    <div class="card glass stat-card" id="fishing-card-2">
-                        <i class="fa-solid fa-fish-fins stat-icon"></i>
+                    <!-- Mar de Fondo -->
+                    <div class="card glass stat-card">
+                        <i class="fa-solid fa-wave-square stat-icon"></i>
                         <div class="stat-info">
-                            <span class="stat-label">P2 Pesca</span>
-                            <span class="stat-value" id="fishing-time-2">--:--</span>
-                            <div class="activity-meter">
-                                <div class="activity-bar" id="fishing-score-bar-2"></div>
-                                <span class="stat-sub" id="fishing-level-2">--</span>
-                            </div>
-                            <span class="coincidence-tag">Coincide con Marea</span>
+                            <span class="stat-label">Mar de Fondo</span>
+                            <span class="stat-value" id="swell-height">-- m</span>
+                            <span class="stat-sub" id="swell-dir">--</span>
+                        </div>
+                    </div>
+
+                    <!-- Temp. Agua -->
+                    <div class="card glass stat-card">
+                        <i class="fa-solid fa-temperature-high stat-icon"></i>
+                        <div class="stat-info">
+                            <span class="stat-label">Temp. Agua</span>
+                            <span class="stat-value" id="sst">-- °C</span>
+                            <span class="stat-sub" id="wave-dir">---</span>
+                        </div>
+                    </div>
+
+                    <!-- Racha Viento -->
+                    <div class="card glass stat-card">
+                        <i class="fa-solid fa-wind stat-icon"></i>
+                        <div class="stat-info">
+                            <span class="stat-label">Racha Viento</span>
+                            <span class="stat-value" id="wind-gust">-- km/h</span>
+                            <span class="stat-sub">Máxima</span>
                         </div>
                     </div>
                 </div>
+
+                <!-- Actividad Pesquera (colapsable) -->
+                <details class="card glass" id="fishing-section">
+                    <summary class="card-header" style="cursor:pointer">
+                        <i class="fa-solid fa-fish-fins"></i>
+                        <h2>Actividad Pesquera</h2>
+                        <i class="fa-solid fa-chevron-down" style="margin-left:auto; opacity:0.5; transition:transform 0.3s"></i>
+                    </summary>
+                    <div class="stats-grid" style="margin-top:12px">
+                        <div class="card glass stat-card" id="fishing-card-1">
+                            <i class="fa-solid fa-fish-fins stat-icon"></i>
+                            <div class="stat-info">
+                                <span class="stat-label">P1 Actividad</span>
+                                <span class="stat-value" id="fishing-time-1">--:--</span>
+                                <div class="activity-meter">
+                                    <div class="activity-bar" id="fishing-score-bar-1"></div>
+                                    <span class="stat-sub" id="fishing-level-1">--</span>
+                                </div>
+                                <span class="coincidence-tag">Coincide con Marea</span>
+                            </div>
+                        </div>
+
+                        <div class="card glass stat-card" id="fishing-card-2">
+                            <i class="fa-solid fa-fish-fins stat-icon"></i>
+                            <div class="stat-info">
+                                <span class="stat-label">P2 Actividad</span>
+                                <span class="stat-value" id="fishing-time-2">--:--</span>
+                                <div class="activity-meter">
+                                    <div class="activity-bar" id="fishing-score-bar-2"></div>
+                                    <span class="stat-sub" id="fishing-level-2">--</span>
+                                </div>
+                                <span class="coincidence-tag">Coincide con Marea</span>
+                            </div>
+                        </div>
+                    </div>
+                </details>
             </section>
 
             <!-- Footer / Credits -->
             <footer class="app-footer">
-                <p>Datos Oceanográficos: MeteoGalicia & Open-Meteo</p>
+                <p>Navigal_app v1.0 — Datos: MeteoGalicia &amp; Open-Meteo</p>
             </footer>
     </main>
+
+    <!-- Radar View (hidden by default) -->
+    <section id="radar-view" style="display:none">
+        <div id="radar-header">
+            <span id="radar-location-name"></span>
+            <span id="radar-update-time">Cargando...</span>
+        </div>
+        <div id="radar-map-container">
+            <div id="radar-map"></div>
+        </div>
+        <div id="radar-controls" class="glass">
+            <button id="radar-play-btn" class="radar-btn" title="Reproducir">
+                <i class="fa-solid fa-play"></i>
+            </button>
+            <div class="radar-timeline-wrapper">
+                <input type="range" id="radar-timeline" min="0" max="0" value="0">
+                <span id="radar-time-label">--:--</span>
+            </div>
+            <button id="radar-zoom-btn" class="radar-btn" title="Centrar en ubicación">
+                <i class="fa-solid fa-location-crosshairs"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Tab Bar -->
+    <nav id="tab-bar" class="glass">
+        <button class="tab-btn active" data-tab="nav" onclick="switchTab('nav')">
+            <i class="fa-solid fa-compass"></i>
+            <span>Navegación</span>
+        </button>
+        <button class="tab-btn" data-tab="radar" onclick="switchTab('radar')">
+            <i class="fa-solid fa-cloud-rain"></i>
+            <span>Radar</span>
+        </button>
+    </nav>
 
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/suncalc/1.9.0/suncalc.min.js"></script>
-    <script src="app.js?v=19"> </script>
+    <script src="app.js?v=2"> </script>
     <script>
         if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw-v19.js')
+                navigator.serviceWorker.register('sw.js')
                     .then(reg => {
                         reg.addEventListener('updatefound', () => {
                             const newWorker = reg.installing;

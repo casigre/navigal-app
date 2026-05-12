@@ -1,7 +1,7 @@
 {
-  "name": "Mareas & Oleaje",
-  "short_name": "Mareas",
-  "description": "Consulta mareas y condiciones marinas localmente.",
+  "name": "Navigal_app",
+  "short_name": "Navigal",
+  "description": "Navegación, mareas y condiciones marinas en Rías Baixas.",
   "start_url": "index.html",
   "display": "standalone",
   "background_color": "#020b16",

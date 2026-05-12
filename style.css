@@ -527,3 +527,290 @@ footer {
     font-style: italic;
     color: var(--text-dim);
 }
+
+/* Alertas Meteorológicas */
+#alerts-card {
+    border-left: 4px solid var(--accent);
+}
+
+.alert-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+    border-left: 3px solid;
+}
+
+.alert-item .alert-icon { font-size: 1.2rem; }
+.alert-item .alert-info { flex: 1; }
+.alert-item .alert-type { font-weight: 700; font-size: 0.85rem; }
+.alert-item .alert-desc { font-size: 0.75rem; color: var(--text-dim); margin-top: 2px; }
+.alert-item .alert-time { font-size: 0.65rem; color: var(--text-dim); margin-top: 2px; }
+
+.alert-item.level-yellow { border-color: #FFD700; }
+.alert-item.level-yellow .alert-icon { color: #FFD700; }
+.alert-item.level-orange { border-color: #FF8C00; }
+.alert-item.level-orange .alert-icon { color: #FF8C00; }
+.alert-item.level-red { border-color: #FF4444; }
+.alert-item.level-red .alert-icon { color: #FF4444; }
+.alert-item.level-green { border-color: #4CAF50; }
+.alert-item.level-green .alert-icon { color: #4CAF50; }
+.alert-item.level-info { border-color: var(--accent); }
+.alert-item.level-info .alert-icon { color: var(--accent); }
+
+#alerts-content .no-alerts {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    padding: 8px 0;
+}
+
+/* Details collapsable */
+details.card {
+    padding: 16px 20px;
+}
+
+details.card summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+details.card summary::-webkit-details-marker {
+    display: none;
+}
+
+details.card[open] summary .fa-chevron-down {
+    transform: rotate(180deg);
+}
+
+details.card .card-header {
+    margin-bottom: 0;
+}
+
+details.card[open] .card-header {
+    margin-bottom: 16px;
+}
+
+details.card .stats-grid {
+    margin-top: 12px;
+}
+
+/* Tab Bar */
+#tab-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    z-index: 999;
+    border-radius: 0;
+    border-bottom: none;
+    border-left: none;
+    border-right: none;
+    border-top: 1px solid var(--glass-border);
+    padding: 8px 0;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+    background: rgba(2, 11, 22, 0.95);
+    backdrop-filter: blur(10px);
+}
+
+.tab-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    font-family: inherit;
+    font-size: 0.65rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: color 0.2s ease;
+    border-top: 2px solid transparent;
+}
+
+.tab-btn i {
+    font-size: 1.2rem;
+    transition: color 0.2s ease;
+}
+
+.tab-btn.active {
+    color: var(--accent);
+    border-top-color: var(--accent);
+}
+
+.tab-btn.active i {
+    color: var(--accent);
+}
+
+/* Radar View */
+#radar-view {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 60px;
+    bottom: calc(60px + env(safe-area-inset-bottom));
+    display: none;
+    flex-direction: column;
+    z-index: 100;
+}
+
+#radar-header {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+#radar-location-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    background: rgba(2, 11, 22, 0.7);
+    backdrop-filter: blur(4px);
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+
+#radar-update-time {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    background: rgba(2, 11, 22, 0.7);
+    backdrop-filter: blur(4px);
+    padding: 4px 10px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+}
+
+#radar-map-container {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+#radar-map {
+    width: 100%;
+    height: 100%;
+}
+
+#radar-map .leaflet-control-attribution {
+    background: rgba(2, 11, 22, 0.6);
+    color: var(--text-dim);
+    font-size: 0.55rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* Radar Controls */
+#radar-controls {
+    position: absolute;
+    bottom: 16px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    z-index: 1000;
+    border-radius: 16px;
+    background: rgba(2, 11, 22, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+.radar-btn {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--glass-border);
+    color: var(--text);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.2s ease;
+    flex-shrink: 0;
+}
+
+.radar-btn:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+.radar-btn:active {
+    background: var(--accent);
+    color: var(--bg-dark);
+}
+
+.radar-timeline-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#radar-timeline {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+}
+
+#radar-timeline::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    box-shadow: 0 0 8px var(--accent);
+}
+
+#radar-timeline::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: none;
+    cursor: pointer;
+}
+
+#radar-time-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text);
+    min-width: 42px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Ocultar header y footer cuando el radar está activo */
+body.radar-active header,
+body.radar-active .app-footer {
+    display: none;
+}
+
+body.radar-active .app-container {
+    display: none;
+}
